@@ -17,7 +17,6 @@ import Todo from '@/models/Todo';
 import { generateUniqueConnectingCode } from '@/lib/connectingCode';
 import { getSuperAdmin } from '@/lib/authorization';
 import { serializeAdminUser, validateUserInput } from '@/lib/adminUsers';
-import { isEnvSuperAdmin } from '@/lib/superAdmin';
 
 const ownedModels = [
     Income,
@@ -45,14 +44,6 @@ async function findTarget(request, params) {
     await dbConnect();
     const user = await User.findById(id).select('+password');
     if (!user) return { response: Response.json({ error: 'User not found.' }, { status: 404 }) };
-    if (isEnvSuperAdmin(user.username)) {
-        return {
-            response: Response.json(
-                { error: 'The .env super-admin is managed in the .env file.' },
-                { status: 403 },
-            ),
-        };
-    }
     return { admin, user };
 }
 

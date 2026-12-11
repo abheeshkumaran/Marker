@@ -6,7 +6,6 @@ import dbConnect from '@/lib/mongoose';
 import User from '@/models/User';
 import { setSessionCookie } from '@/lib/session';
 import { generateUniqueConnectingCode } from '@/lib/connectingCode';
-import { getSuperAdminCredentials, ensureSuperAdmin } from '@/lib/superAdmin';
 import { getAuthenticatedUser } from '@/lib/authorization';
 
 export async function POST(request) {
@@ -28,21 +27,6 @@ export async function POST(request) {
         return Response.json({ errors }, { status: 422 });
     }
 
-    const superAdminCredentials = getSuperAdminCredentials();
-    if (!superAdminCredentials) {
-        return Response.json(
-            { error: 'Super-admin credentials are not configured on the server.' },
-            { status: 503 },
-        );
-    }
-    if (name === superAdminCredentials.username) {
-        return Response.json(
-            { errors: { username: 'That username is reserved.' } },
-            { status: 422 },
-        );
-    }
-
-    await ensureSuperAdmin();
     await dbConnect();
     const exists = await User.findOne({ username: name });
     if (exists) {

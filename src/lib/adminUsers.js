@@ -1,5 +1,3 @@
-import { isEnvSuperAdmin } from '@/lib/superAdmin';
-
 export const roles = ['user', 'superadmin'];
 
 export function serializeAdminUser(user) {
@@ -10,8 +8,6 @@ export function serializeAdminUser(user) {
         connectingCode: user.connectingCode || null,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
-        // the super-admin from .env is managed there, not from the panel
-        managedByEnv: isEnvSuperAdmin(user.username),
     };
 }
 
@@ -33,7 +29,6 @@ export function validateUserInput(data, { isUpdate = false } = {}) {
     }
 
     if (!roles.includes(role)) errors.role = 'Choose a valid role.';
-    if (isEnvSuperAdmin(username)) errors.username = 'That username is reserved for the .env super-admin.';
 
     return { username, password, role, errors };
 }

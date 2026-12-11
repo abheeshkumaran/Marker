@@ -22,7 +22,7 @@ export default function LoginPage() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password }),
             });
-            const result = await response.json();
+            const result = await response.json().catch(() => ({}));
             if (!response.ok) {
                 throw new Error(
                     result.errors

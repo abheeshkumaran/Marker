@@ -2,6 +2,7 @@ export function serializePayment(p) {
     return {
         id: String(p._id),
         date: p.date,
+        dueDay: p.dueDay || p.date.getUTCDate(),
         duePayment: p.duePayment,
         transferTo: p.transferTo,
         noOfPendings: p.noOfPendings,

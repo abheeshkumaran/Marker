@@ -5,9 +5,25 @@ import bcrypt from 'bcryptjs';
 import dbConnect from '@/lib/mongoose';
 import User from '@/models/User';
 import { setSessionCookie } from '@/lib/session';
-import { ensureSuperAdmin, getSuperAdminCredentials } from '@/lib/superAdmin';
 
+function serverErrorMessage(error) {
+    const message = error?.message || '';
+    if (message.includes('SESSION_SECRET')) return 'The server is missing SESSION_SECRET. Add it to the hosting settings and redeploy.';
+    if (message.includes('MONGODB_URI')) return 'The server is missing MONGODB_URI. Add it to the hosting settings and redeploy.';
+    return 'The server could not complete sign in. Check its database connection and try again.';
+}
+
+// Always answer with JSON: an uncaught error would send an empty response the login page can't read.
 export async function POST(request) {
+    try {
+        return await login(request);
+    } catch (error) {
+        console.error('Login failed:', error);
+        return Response.json({ error: serverErrorMessage(error) }, { status: 500 });
+    }
+}
+
+async function login(request) {
     const { username, password } = await request.json().catch(() => ({}));
 
     const name = String(username || '').trim().toLowerCase();
@@ -26,28 +42,7 @@ export async function POST(request) {
         );
     }
 
-    const superAdminCredentials = getSuperAdminCredentials();
     await dbConnect();
-    if (superAdminCredentials && name === superAdminCredentials.username) {
-        const superAdmin = await ensureSuperAdmin();
-        const ok = await bcrypt.compare(pass, superAdmin.password);
-        if (!ok) {
-            return Response.json({ errors: { password: 'Incorrect password.' } }, { status: 422 });
-        }
-        await setSessionCookie({
-            uid: superAdmin._id.toString(),
-            username: superAdmin.username,
-            role: 'superadmin',
-        });
-        return Response.json({
-            ok: true,
-            username: superAdmin.username,
-            role: 'superadmin',
-        });
-    }
-
-    // Accounts are checked against the database, so login still works when the
-    // SUPER_ADMIN_* env vars are missing (they are only needed to create the super-admin).
     const user = await User.findOne({ username: name }).select('+password username role');
 
     // No such user -> tell the client to offer registration.

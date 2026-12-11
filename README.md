@@ -14,9 +14,10 @@ Open http://localhost:3000.
 
 ## Admin panel
 
-Set a long random `SESSION_SECRET`, `SUPER_ADMIN_USERNAME`, and
-`SUPER_ADMIN_PASSWORD` in `.env` before starting the app. The configured
-super-admin account is created with a bcrypt-hashed password on first sign-in.
+Set a long random `SESSION_SECRET` in `.env` before starting the app. Accounts,
+including the super-admin, are stored in the `users` collection with
+bcrypt-hashed passwords; the super-admin creates and manages the others from the
+`/super-admin` panel.
 Regular accounts sign in separately; each account's income, expenses, payment
 reminders, and opening balance are scoped to its user ID. The `/super-admin`
 panel shows per-user financial summaries and is restricted to the super-admin.

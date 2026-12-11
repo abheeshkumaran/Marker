@@ -261,28 +261,24 @@ export default function UserManager({ onChange }) {
                                             {formatDate(user.createdAt)}
                                         </td>
                                         <td className="whitespace-nowrap px-4 py-3 text-right">
-                                            {user.managedByEnv ? (
-                                                <span className="text-xs text-gray-400">Managed in .env</span>
-                                            ) : (
-                                                <div className="inline-flex gap-2">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => startEdit(user)}
-                                                        disabled={busyId === user.id}
-                                                        className="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
-                                                    >
-                                                        Edit
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => remove(user)}
-                                                        disabled={busyId === user.id}
-                                                        className="rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
-                                                    >
-                                                        {busyId === user.id ? 'Deleting…' : 'Delete'}
-                                                    </button>
-                                                </div>
-                                            )}
+                                            <div className="inline-flex gap-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => startEdit(user)}
+                                                    disabled={busyId === user.id}
+                                                    className="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                                                >
+                                                    Edit
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => remove(user)}
+                                                    disabled={busyId === user.id}
+                                                    className="rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                                                >
+                                                    {busyId === user.id ? 'Deleting…' : 'Delete'}
+                                                </button>
+                                            </div>
                                         </td>
                                     </tr>
                                 ))

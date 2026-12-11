@@ -89,6 +89,18 @@ const reminderLink = {
     ),
 };
 
+const savingsLink = {
+    href: '/daily-savings',
+    label: 'Daily Savings',
+    icon: (
+        <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v10" />
+            <path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2.5 3 1.4 3 2.5-1.3 2-3 2-3-.9-3-2" />
+        </>
+    ),
+};
+
 const todoLink = {
     href: '/todo',
     label: 'TO DO',
@@ -210,6 +222,7 @@ export default function SideNav() {
                 <nav aria-label="Main navigation" className="flex flex-1 flex-col gap-1">
                     {links.map(renderLink)}
                     {renderLink(reminderLink)}
+                    {renderLink(savingsLink)}
                     {renderLink(sourceLink)}
                     <Rentals className={`${itemClass} ${idleClass}`} />
                     {renderLink(todoLink)}
